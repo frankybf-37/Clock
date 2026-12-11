@@ -644,4 +644,13 @@
     <string name="settings_language_swedish">İsveççe</string>
     <string name="settings_language_laotian">Laoslu</string>
     <string name="settings_language_persian">Farsça</string>
+    <string name="group_settings_description">Grup ayarları</string>
+    <string name="group_settings_enable_all">Tümünü aç</string>
+    <string name="group_settings_disable_all">Tümünü kapat</string>
+    <string name="group_settings_days">Tekrar günleri</string>
+    <string name="group_settings_days_hint">Hiçbir gün seçilmezse alarmlar tek seferlik çalar.</string>
+    <string name="group_settings_sound">Ses seç</string>
+    <string name="group_settings_delete_all">Tüm alarmları sil</string>
+    <string name="group_settings_delete_confirm">Bu gruptaki tüm alarmlar silinsin mi?</string>
+    <string name="group_settings_apply">Uygula</string>
 </resources>

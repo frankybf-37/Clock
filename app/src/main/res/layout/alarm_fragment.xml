@@ -88,7 +88,7 @@
         app:cardBackgroundColor="@android:color/transparent"
         app:strokeColor="?attr/colorOutline"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/add_category_button"
+        app:layout_constraintEnd_toStartOf="@+id/group_settings_button"
         app:layout_constraintTop_toBottomOf="@+id/next_alarm_time_layout">
 
         <com.google.android.material.tabs.TabLayout
@@ -99,6 +99,24 @@
             tools:ignore="SpeakableTextPresentCheck" />
 
     </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        style="?attr/materialIconButtonOutlinedStyle"
+        android:id="@+id/group_settings_button"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_marginEnd="6dp"
+        android:insetLeft="0dp"
+        android:insetBottom="0dp"
+        android:insetRight="0dp"
+        android:insetTop="0dp"
+        android:contentDescription="@string/group_settings_description"
+        app:icon="@drawable/ic_settings"
+        app:iconGravity="textStart"
+        app:strokeColor="?attr/colorOutline"
+        app:layout_constraintEnd_toStartOf="@+id/add_category_button"
+        app:layout_constraintTop_toTopOf="@+id/alarm_category_tabs_container"
+        app:layout_constraintBottom_toBottomOf="@+id/alarm_category_tabs_container" />
 
     <com.google.android.material.button.MaterialButton
         style="?attr/materialIconButtonOutlinedStyle"
