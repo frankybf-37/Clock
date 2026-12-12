@@ -7,8 +7,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout our fork (contains our changed files)
         uses: actions/checkout@v4
+
+      - name: Checkout original project at release 2.41
+        uses: actions/checkout@v4
+        with:
+          repository: BlackyHawky/Clock
+          ref: '2.41'
+          path: clock
+
+      - name: Copy our changed files onto 2.41
+        run: |
+          FILES="
+          app/src/main/java/com/best/deskclock/alarms/AlarmFragment.java
+          app/src/main/java/com/best/deskclock/dialogfragment/GroupSettingsDialogFragment.java
+          app/src/main/res/layout/alarm_fragment.xml
+          app/src/main/res/layout/dialog_group_settings.xml
+          app/src/main/res/values/strings.xml
+          app/src/main/res/values-tr/strings.xml
+          "
+          for f in $FILES; do
+            test -f "$f" || { echo "MISSING: $f"; exit 1; }
+            cp "$f" "clock/$f"
+          done
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -16,14 +38,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        working-directory: clock
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: clock-groups-debug-apk
-          path: app/build/outputs/apk/**/*.apk
+          path: clock/app/build/outputs/apk/**/*.apk
